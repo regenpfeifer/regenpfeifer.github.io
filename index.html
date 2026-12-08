@@ -1,79 +1,121 @@
----
-layout: null
-permalink: /
-image: "/assets/img/regenpfeifer.jpg"
----
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "de" }}">
-
+<html lang="de-DE">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
-    {% seo %}
-    <link rel="preload" href="fonts/literata-v40-greek_greek-ext_latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="fonts/ibm-plex-sans-v23-greek_latin_latin-ext-700.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ "/assets/css/linktree.css?v=" | append: site.github.build_revision | relative_url }}">
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon/favicon-96x96.png' | relative_url }}" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon/favicon.svg' | relative_url }}" />
-	<link rel="shortcut icon" href="{{ '/assets/img/favicon/favicon.ico' | relative_url }}" />
-	<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/favicon/apple-touch-icon.png' | relative_url }}" />
-	<meta name="apple-mobile-web-app-title" content="Regenpfeifer" />
-	<link rel="manifest" href="{{ '/assets/img/favicon/site.webmanifest' | relative_url }}" />
-    <!-- Verifizierung -->
-    <link rel="me" href="https://social.regenpfeifer.net/@charadrius">
-
-    <style>
-    .container h1 {
-	   color: #A3BE8C;
-	}
-	</style>
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regenpfeifer – Repositories &amp; Projekte</title>
+  <meta name="description" content="Hinweise zu Projekten und Repositories von Regenpfeifer.">
+  <style>
+    :root {
+      --bg: #eceff4;
+      --card: #ffffff;
+      --text: #2e3440;
+      --muted: #4c566a;
+      --accent: #5e81ac;
+      --border: #d8dee9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #2e3440;
+        --card: #3b4252;
+        --text: #eceff4;
+        --muted: #d8dee9;
+        --accent: #a3be8c;
+        --border: #4c566a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+    }
+    main {
+      max-width: 540px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.6rem;
+    }
+    p { color: var(--muted); }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    li a {
+      display: block;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+    li a span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    li a:hover { border-color: var(--accent); }
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
 </head>
-
 <body>
-<main>
-    <div class="container">
-        <img src="{{ site.logo | relative_url }}" alt="Logo" class="profile-pic">
-        <h1>{{ site.title }}</h1>
-        <p class="description">{{ site.description }}</p>
-
-		<div class="links-container">
-			{% for link in site.data.links %}
-				<a href="{{ link.url }}"
-				   class="link-card"
-				   {% if link.url contains '.vcf' %} download {% else %} target="_blank" rel="noopener" {% endif %}
-				   style="animation-delay: {{ forloop.index | times: 0.1 }}s; border-left: 4px solid {{ link.color | default: 'var(--accent-frost)' }};">
-
-					{% if link.icon %}
-						<img src="{{ link.icon | relative_url }}" alt="" class="link-icon">
-					{% endif %}
-
-					<span class="link-text">{{ link.name }}</span>
-				</a>
-			{% endfor %}
-		</div>
-		<!--
-		<div class="qr-section">
-			<p class="qr-text">Kontaktdaten speichern</p>
-			<a href="https://regenpfeifer.github.io/assets/vcard/regenpfeifer.vcf">
-				<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ "/assets/vcard/regenpfeifer.vcf" | absolute_url }}"
-					 alt="QR Code" class="qr-code">
-			</a>
-		</div>
-		-->
-        <footer>
-            <a href="/github">Github</a>
-            <span class="separator">·</span>
-            <a href="/impressum">Impressum</a>
-        </footer>
-    </div>
-</main>
+  <main>
+    <h1>Regenpfeifer</h1>
+    <p>
+      Dieses GitHub-Profil dient vor allem als öffentlicher Mirror. Meine Repositories verwalte ich hauptsächlich auf meiner eigenen Gitea-Instanz; meine Webseiten und Linksammlungen sind auf meine eigene Domain umgezogen.
+    </p>
+    <ul>
+      <li>
+        <a href="https://git.adminforge.de/DEIN-BENUTZERNAME" target="_blank" rel="noopener">
+          Gitea-Repositories (git.adminforge.de)
+          <span>Primäre Plattform für meine Code-, Konfigurations- und Webprojekte</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://regenpfeifer.de/regenpfeifer/" target="_blank" rel="noopener">
+          Linkübersicht &amp; Profile (regenpfeifer.de)
+          <span>Regenpfeifer, Bavarianbirds &amp; Linkskatholisch</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://regenpfeifer.de/vogeluhr/" target="_blank" rel="noopener">
+          Interaktive Vogeluhr
+          <span>Statische Web-Anwendung nach dem NABU-Vogeluhr-Kit</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://regenpfeifer.net" target="_blank" rel="noopener">
+          Blog (regenpfeifer.net)
+          <span>Philosophie &amp; Theologie, Literatur, Naturkunde, Politik</span>
+        </a>
+      </li>
+    </ul>
+    <footer>
+      <a href="https://regenpfeifer.net/kontakt#impressum">Kontakt &amp; Impressum</a>
+    </footer>
+  </main>
 </body>
-
 </html>
