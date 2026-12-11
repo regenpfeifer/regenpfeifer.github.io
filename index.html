@@ -3,119 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Regenpfeifer – Repositories &amp; Projekte</title>
   <meta name="description" content="Hinweise zu Projekten und Repositories von Regenpfeifer.">
-  <style>
-    :root {
-      --bg: #eceff4;
-      --card: #ffffff;
-      --text: #2e3440;
-      --muted: #4c566a;
-      --accent: #5e81ac;
-      --border: #d8dee9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #2e3440;
-        --card: #3b4252;
-        --text: #eceff4;
-        --muted: #d8dee9;
-        --accent: #a3be8c;
-        --border: #4c566a;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 2rem 1rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      display: flex;
-      justify-content: center;
-    }
-    main {
-      max-width: 540px;
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-    h1 {
-      margin-top: 0;
-      color: var(--accent);
-      font-size: 1.6rem;
-    }
-    p { color: var(--muted); }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 1.5rem 0;
-      display: grid;
-      gap: 0.75rem;
-    }
-    li a {
-      display: block;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-    }
-    li a span {
-      display: block;
-      font-weight: 400;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    li a:hover { border-color: var(--accent); }
-    footer {
-      margin-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-  </style>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/linktree.css">
+
+  <!-- Optional: Fonts vorladen, damit sie nicht erst nach dem CSS geholt werden -->
+  <link rel="preload" href="fonts/literata-v40-greek_greek-ext_latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-v40-greek_greek-ext_latin_latin-ext-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans-v23-greek_latin_latin-ext-700.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <main>
+
+  <div class="container">
+    <!-- Optional: <img class="profile-pic" src="assets/img/profil.jpg" alt="Regenpfeifer"> -->
+
     <h1>Regenpfeifer</h1>
-    <p>
-      Dieses GitHub-Profil dient vor allem als öffentlicher Mirror. Meine Repositories verwalte ich hauptsächlich auf meiner eigenen Gitea-Instanz; meine Webseiten und Linksammlungen sind auf meine eigene Domain umgezogen.
+
+    <p class="description">
+      Dieses GitHub-Profil dient vor allem als Hinweis auf meine anderen Webseiten und als Mirror für meine Projekte. Meine Repositories 
+      verwalte ich hauptsächlich auf meinem Gitea-Profil bei adminforge.de; meine Webseiten sind auf eigenen Domains.
     </p>
-    <ul>
-      <li>
-        <a href="https://git.adminforge.de/DEIN-BENUTZERNAME" target="_blank" rel="noopener">
-          Gitea-Repositories (git.adminforge.de)
-          <span>Primäre Plattform für meine Code-, Konfigurations- und Webprojekte</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://regenpfeifer.de/regenpfeifer/" target="_blank" rel="noopener">
-          Linkübersicht &amp; Profile (regenpfeifer.de)
-          <span>Regenpfeifer, Bavarianbirds &amp; Linkskatholisch</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://regenpfeifer.de/vogeluhr/" target="_blank" rel="noopener">
-          Interaktive Vogeluhr
-          <span>Statische Web-Anwendung nach dem NABU-Vogeluhr-Kit</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://regenpfeifer.net" target="_blank" rel="noopener">
-          Blog (regenpfeifer.net)
-          <span>Philosophie &amp; Theologie, Literatur, Naturkunde, Politik</span>
-        </a>
-      </li>
-    </ul>
-    <footer>
-      <a href="https://regenpfeifer.net/kontakt#impressum">Kontakt &amp; Impressum</a>
-    </footer>
-  </main>
+
+    <nav class="links-container">
+      
+      <a class="link-card" href="https://git.adminforge.de/Regenpfeifer" target="_blank" rel="noopener">
+        <span class="link-label">
+          <span class="link-text">Gitea-Repositories</span>
+          <span class="link-sub">git.adminforge.de – Code-, Konfigurations- und Webprojekte</span>
+        </span>
+      </a>
+
+      <a class="link-card" href="https://regenpfeifer.net" target="_blank" rel="noopener">
+        <span class="link-label">
+          <span class="link-text">Sudelbuch</span>
+          <span class="link-sub">Philosophie &amp; Theologie, Literatur, Naturkunde, Politik</span>
+        </span>
+      </a>
+
+      <!-- TODO: richtige Adresse eintragen – zeigt derzeit wie "Sudelbuch" auf regenpfeifer.net -->
+      <a class="link-card" href="https://regenpfeifer.net" target="_blank" rel="noopener">
+        <span class="link-label">
+          <span class="link-text">Linkskatholisch</span>
+          <span class="link-sub">Theologie, Seelsorge &amp; Theologie</span>
+        </span>
+      </a>
+      
+    </nav>
+  </div>
+
+  <footer>
+    <a href="https://regenpfeifer.net/kontakt#impressum">Kontakt &amp; Impressum</a>
+  </footer>
+
 </body>
 </html>
